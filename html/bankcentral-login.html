@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BankCentral — Acceso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0d1f35;
+      --navy-mid:  #162d47;
+      --cyan:      #00bcd4;
+      --cyan-dark: #00a5bb;
+      --cyan-glow: rgba(0,188,212,0.15);
+      --white:     #ffffff;
+      --bg-form:   #f5f8fc;
+      --border:    #d0dde9;
+      --text-main: #0d1f35;
+      --text-mute: #7a94b0;
+      --text-hint: #b0c4d8;
+      --error:     #e53935;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 14px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #e8eff7;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    /* ─── CARD WRAPPER ──────────────────────────────────── */
+    .card {
+      display: flex;
+      width: 100%;
+      max-width: 900px;
+      min-height: 560px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 12px 48px rgba(13,31,53,0.18);
+    }
+
+    /* ─── LEFT PANEL ─────────────────────────────────────── */
+    .panel-left {
+      width: 42%;
+      background: var(--navy);
+      padding: 40px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .panel-left::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,188,212,0.18) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .panel-left::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,120,200,0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* brand */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-icon {
+      width: 36px; height: 36px;
+      background: var(--cyan);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+
+    /* left body */
+    .left-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 28px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .left-heading {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .left-heading span { color: var(--cyan); }
+
+    .left-sub {
+      font-size: 13px;
+      font-weight: 300;
+      color: #6a8aaa;
+      margin-bottom: 26px;
+      line-height: 1.5;
+    }
+
+    .feature-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+
+    .feature-item { display: flex; align-items: center; gap: 12px; }
+
+    .feat-icon {
+      width: 32px; height: 32px;
+      border-radius: var(--radius-sm);
+      background: rgba(0,188,212,0.1);
+      border: 0.5px solid rgba(0,188,212,0.22);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feat-title { font-size: 13px; color: #c8ddf0; font-weight: 500; display: block; }
+    .feat-text  { font-size: 12px; color: #6a8aaa; font-weight: 300; }
+
+    /* security badge */
+    .security-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,188,212,0.07);
+      border: 0.5px solid rgba(0,188,212,0.2);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .security-badge span {
+      font-size: 11px;
+      color: #6a8aaa;
+      font-weight: 300;
+      line-height: 1.4;
+    }
+
+    /* ─── RIGHT PANEL ────────────────────────────────────── */
+    .panel-right {
+      flex: 1;
+      background: var(--bg-form);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 36px;
+      overflow-y: auto;
+    }
+
+    .form-header { margin-bottom: 22px; }
+
+    .form-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .form-sub { font-size: 13px; color: var(--text-mute); font-weight: 300; }
+
+    /* tabs */
+    .tabs {
+      display: flex;
+      background: #e2eaf3;
+      border-radius: var(--radius-md);
+      padding: 3px;
+      margin-bottom: 22px;
+      gap: 3px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 0;
+      background: none;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-mute);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--text-main);
+      font-weight: 500;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    /* fields */
+    .field { margin-bottom: 13px; }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: #4a6480;
+      margin-bottom: 5px;
+      display: block;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .field-wrap { position: relative; }
+
+    .field-input {
+      width: 100%;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--white);
+      padding: 0 40px 0 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+
+    .field-input::placeholder { color: var(--text-hint); }
+
+    .field-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0,188,212,0.12);
+    }
+
+    .field-input.err {
+      border-color: var(--error);
+    }
+
+    .field-input.err:focus {
+      box-shadow: 0 0 0 3px rgba(229,57,53,0.1);
+    }
+
+    .field-icon {
+      position: absolute;
+      right: 12px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-hint);
+      display: flex;
+      pointer-events: none;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 12px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none;
+      cursor: pointer; padding: 0;
+      color: var(--text-hint);
+      display: flex; align-items: center;
+      transition: color 0.15s;
+    }
+
+    .eye-btn:hover { color: var(--cyan); }
+
+    .error-msg {
+      font-size: 11px;
+      color: var(--error);
+      margin-top: 4px;
+      display: none;
+    }
+
+    /* two column grid for register */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 14px;
+    }
+
+    /* row extras */
+    .row-extras {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .remember {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 12px; color: var(--text-mute);
+      cursor: pointer; user-select: none;
+    }
+
+    .check-box {
+      width: 15px; height: 15px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s; flex-shrink: 0;
+    }
+
+    .check-box.checked { background: var(--cyan); border-color: var(--cyan); }
+
+    .forgot-link {
+      font-size: 12px; color: var(--cyan);
+      text-decoration: none; cursor: pointer;
+      background: none; border: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .forgot-link:hover { opacity: 0.7; }
+
+    /* buttons */
+    .btn-primary {
+      width: 100%; height: 44px;
+      background: var(--cyan);
+      border: none; border-radius: var(--radius-md);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px; font-weight: 600;
+      color: var(--white); cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: background 0.18s, transform 0.1s, box-shadow 0.18s;
+      position: relative; overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary:hover {
+      background: var(--cyan-dark);
+      box-shadow: 0 4px 16px rgba(0,188,212,0.3);
+    }
+
+    .btn-primary:active { transform: scale(0.985); }
+
+    .btn-primary.loading .btn-text { opacity: 0; }
+    .btn-primary.loading .btn-loader { opacity: 1; }
+
+    .btn-secondary {
+      width: 100%; height: 42px;
+      background: var(--navy);
+      border: none; border-radius: var(--radius-md);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px; font-weight: 400;
+      color: var(--white); cursor: pointer;
+      transition: background 0.18s, transform 0.1s;
+      position: relative; overflow: hidden;
+    }
+
+    .btn-secondary:hover { background: var(--navy-mid); }
+    .btn-secondary:active { transform: scale(0.985); }
+
+    .btn-loader {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: var(--white);
+      border-radius: 50%; opacity: 0;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+    /* divider */
+    .divider {
+      display: flex; align-items: center;
+      gap: 10px; margin: 10px 0;
+      color: var(--text-hint); font-size: 11px;
+    }
+
+    .divider::before, .divider::after {
+      content:''; flex: 1; height: 0.5px; background: var(--border);
+    }
+
+    /* strength */
+    .strength-wrap { margin-top: 5px; }
+    .strength-bars { display: flex; gap: 4px; }
+    .strength-bar-seg {
+      height: 3px; flex: 1; border-radius: 2px;
+      background: var(--border); transition: background 0.2s;
+    }
+    .strength-lbl {
+      font-size: 11px; color: var(--text-hint);
+      margin-top: 3px; height: 14px; transition: color 0.2s;
+    }
+
+    /* password match hint */
+    .match-hint {
+      font-size: 11px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    /* success overlay */
+    .success-overlay {
+      display: none; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px; min-height: 320px; text-align: center;
+    }
+
+    .check-circle {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+      animation: popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .success-title {
+      font-size: 20px; font-weight: 600; color: var(--text-main);
+      animation: fadeUp 0.4s 0.15s both ease-out;
+    }
+
+    .success-sub {
+      font-size: 13px; color: var(--text-mute); font-weight: 300;
+      animation: fadeUp 0.4s 0.25s both ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(8px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 680px) {
+      .card { flex-direction: column; max-width: 440px; }
+      .panel-left { width: 100%; min-height: unset; padding: 28px 24px; }
+      .feature-list { display: none; }
+      .panel-right { padding: 28px 24px; }
+      .field-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- ══ LEFT PANEL ══════════════════════════════════════ -->
+  <div class="panel-left">
+
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M9 2L15 5.5V12.5L9 16L3 12.5V5.5L9 2Z" fill="white" opacity="0.9"/>
+          <path d="M9 5.5L11.5 7V10L9 11.5L6.5 10V7L9 5.5Z" fill="#0d1f35"/>
+        </svg>
+      </div>
+      <span class="brand-name">BankCentral</span>
+    </div>
+
+    <div class="left-body">
+      <div class="left-heading">Tu dinero, <span>seguro</span><br>y siempre disponible</div>
+      <div class="left-sub">Gestiona tus finanzas de forma rápida y segura.</div>
+
+      <ul class="feature-list">
+        <li class="feature-item">
+          <div class="feat-icon">
+            <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+              <rect x="3" y="6" width="10" height="8" rx="1.5" stroke="#00bcd4" stroke-width="1.2"/>
+              <path d="M5.5 6V4.5a2.5 2.5 0 015 0V6" stroke="#00bcd4" stroke-width="1.2" stroke-linecap="round"/>
+              <circle cx="8" cy="10" r="1" fill="#00bcd4"/>
+            </svg>
+          </div>
+          <div>
+            <span class="feat-title">Seguridad bancaria</span>
+            <span class="feat-text">Cifrado de nivel empresarial en cada operación</span>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feat-icon">
+            <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+              <circle cx="8" cy="8" r="5.5" stroke="#00bcd4" stroke-width="1.2"/>
+              <path d="M8 5.5V8l2 1.5" stroke="#00bcd4" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="feat-title">Disponible 24/7</span>
+            <span class="feat-text">Accede a tu cuenta en cualquier momento</span>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feat-icon">
+            <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+              <path d="M2 8h12M2 8l3-3M2 8l3 3M14 8l-3-3M14 8l-3 3"
+                stroke="#00bcd4" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="feat-title">Transferencias al instante</span>
+            <span class="feat-text">Envía y recibe dinero sin demoras</span>
+          </div>
+        </li>
+        <li class="feature-item">
+          <div class="feat-icon">
+            <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+              <rect x="2" y="4" width="12" height="9" rx="1.5" stroke="#00bcd4" stroke-width="1.2"/>
+              <path d="M5 8h6M5 10.5h3.5" stroke="#00bcd4" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <span class="feat-title">Extractos digitales</span>
+            <span class="feat-text">Consulta y descarga tu historial en segundos</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="security-badge">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+        <path d="M7 1.5L2 3.5V7c0 2.761 2 5 5 5.5C10 12 12 9.761 12 7V3.5L7 1.5Z"
+          stroke="#00bcd4" stroke-width="1.1"/>
+        <path d="M4.5 7l2 2 3-3" stroke="#00bcd4" stroke-width="1.1"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Conexión segura · SSL 256-bit · Regulado por la Superfinanciera</span>
+    </div>
+
+  </div><!-- /panel-left -->
+
+  <!-- ══ RIGHT PANEL ══════════════════════════════════════ -->
+  <div class="panel-right">
+
+    <!-- FORM AREA -->
+    <div id="form-area">
+
+      <div class="form-header">
+        <div class="form-title" id="form-title">Accede a tu cuenta</div>
+        <div class="form-sub"   id="form-sub">Ingresa tus datos para continuar</div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Iniciar sesión</button>
+        <button class="tab-btn"        onclick="switchTab('register')">Crear cuenta</button>
+      </div>
+
+      <!-- ── LOGIN FORM ──────────────────────────────────── -->
+      <div id="login-form">
+
+        <div class="field">
+          <label class="field-label">Número de documento o usuario</label>
+          <div class="field-wrap">
+            <input class="field-input" id="l-user" type="text"
+              placeholder="Cédula, pasaporte o usuario"
+              oninput="clearErr('l-user-err','l-user')">
+            <span class="field-icon">
+              <svg width="15" height="15" fill="none" viewBox="0 0 16 16">
+                <circle cx="8" cy="6" r="2.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M3 14c0-2.761 2.239-5 5-5s5 2.239 5 5"
+                  stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <div class="error-msg" id="l-user-err">Por favor ingresa tu usuario o documento</div>
+        </div>
+
+        <div class="field">
+          <label class="field-label">Contraseña</label>
+          <div class="field-wrap">
+            <input class="field-input" id="l-pwd" type="password"
+              placeholder="••••••••"
+              oninput="clearErr('l-pwd-err','l-pwd')">
+            <button class="eye-btn" onclick="toggleVis('l-pwd')" type="button">
+              <svg width="15" height="15" fill="none" viewBox="0 0 16 16">
+                <ellipse cx="8" cy="8" rx="6" ry="3.5" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <div class="error-msg" id="l-pwd-err">Ingresa tu contraseña</div>
+        </div>
+
+        <div class="row-extras">
+          <label class="remember" onclick="toggleCheck()">
+            <div class="check-box" id="check-box">
+              <svg id="check-mark" width="10" height="10" fill="none" viewBox="0 0 10 10" style="display:none">
+                <path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            Recordar usuario
+          </label>
+          <button class="forgot-link" type="button">¿Olvidaste tu contraseña?</button>
+        </div>
+
+        <button class="btn-primary" id="login-btn" onclick="handleLogin()">
+          <span class="btn-text">Ingresar</span>
+          <div class="btn-loader"></div>
+        </button>
+
+        <div class="divider">o</div>
+
+        <button class="btn-secondary" type="button">
+          Ingresar con clave dinámica (OTP)
+        </button>
+
+      </div><!-- /login-form -->
+
+      <!-- ── REGISTER FORM ────────────────────────────────── -->
+      <div id="register-form" style="display:none">
+
+        <!-- Row 1: doc type + doc number -->
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label">Tipo de documento</label>
+            <div class="field-wrap">
+              <select class="field-input" id="r-doctype"
+                style="padding-right:14px; cursor:pointer; appearance:none;"
+                oninput="clearErr('r-doctype-err','r-doctype')">
+                <option value="">Selecciona…</option>
+                <option value="cc">Cédula de ciudadanía</option>
+                <option value="ce">Cédula de extranjería</option>
+                <option value="pp">Pasaporte</option>
+                <option value="nit">NIT</option>
+              </select>
+              <span class="field-icon" style="pointer-events:none;">
+                <svg width="12" height="12" fill="none" viewBox="0 0 12 12">
+                  <path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.2"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="error-msg" id="r-doctype-err">Selecciona un tipo</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Número de identificación</label>
+            <div class="field-wrap">
+              <input class="field-input" id="r-docnum" type="text"
+                placeholder="Ej: 1020304050"
+                oninput="clearErr('r-docnum-err','r-docnum')">
+              <span class="field-icon">
+                <svg width="15" height="15" fill="none" viewBox="0 0 16 16">
+                  <rect x="2" y="3" width="12" height="10" rx="1.5"
+                    stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M5 7h6M5 9.5h4" stroke="currentColor"
+                    stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="error-msg" id="r-docnum-err">Ingresa tu número de documento</div>
+          </div>
+        </div>
+
+        <!-- Row 2: full name + phone -->
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label">Nombre completo</label>
+            <div class="field-wrap">
+              <input class="field-input" id="r-name" type="text"
+                placeholder="Nombre y apellidos"
+                oninput="clearErr('r-name-err','r-name')">
+              <span class="field-icon">
+                <svg width="15" height="15" fill="none" viewBox="0 0 16 16">
+                  <circle cx="8" cy="6" r="2.5" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="M3 14c0-2.761 2.239-5 5-5s5 2.239 5 5"
+                    stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="error-msg" id="r-name-err">Ingresa tu nombre completo</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Número de celular</label>
+            <div class="field-wrap">
+              <input class="field-input" id="r-phone" type="tel"
+                placeholder="+57 300 000 0000"
+                oninput="clearErr('r-phone-err','r-phone')">
+              <span class="field-icon">
+                <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+                  <rect x="3" y="1" width="8" height="12" rx="2"
+                    stroke="currentColor" stroke-width="1.2"/>
+                  <circle cx="7" cy="11" r="0.7" fill="currentColor"/>
+                </svg>
+              </span>
+            </div>
+            <div class="error-msg" id="r-phone-err">Ingresa un número de celular válido</div>
+          </div>
+        </div>
+
+        <!-- Row 3: username (full width) -->
+        <div class="field">
+          <label class="field-label">Nombre de usuario</label>
+          <div class="field-wrap">
+            <input class="field-input" id="r-username" type="text"
+              placeholder="Solo letras, números y puntos"
+              oninput="checkUsername()">
+            <span class="field-icon" id="user-icon">
+              <svg width="15" height="15" fill="none" viewBox="0 0 16 16">
+                <path d="M2 13s1.5-2 6-2 6 2 6 2" stroke="currentColor"
+                  stroke-width="1.2" stroke-linecap="round"/>
+                <circle cx="8" cy="6" r="2.5" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </span>
+          </div>
+          <div class="error-msg" id="r-username-err">El nombre de usuario no es válido (mín. 4 caracteres, sin espacios)</div>
+          <div id="user-ok" style="font-size:11px;color:#10b981;margin-top:4px;display:none;">
+            ✓ Nombre de usuario disponible
+          </div>
+        </div>
+
+        <!-- Row 4: password + confirm -->
+        <div class="field-grid">
+          <div class="field">
+            <label class="field-label">Contraseña</label>
+            <div class="field-wrap">
+              <input class="field-input" id="r-pwd" type="password"
+                placeholder="Mínimo 8 caracteres"
+                oninput="updateStrength(); checkMatch()">
+              <button class="eye-btn" onclick="toggleVis('r-pwd')" type="button">
+                <svg width="15" height="15" fill="none" viewBox="0 0 16 16">
+                  <ellipse cx="8" cy="8" rx="6" ry="3.5" stroke="currentColor" stroke-width="1.2"/>
+                  <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+            <div class="strength-wrap">
+              <div class="strength-bars">
+                <div class="strength-bar-seg" id="s1"></div>
+                <div class="strength-bar-seg" id="s2"></div>
+                <div class="strength-bar-seg" id="s3"></div>
+                <div class="strength-bar-seg" id="s4"></div>
+              </div>
+              <div class="strength-lbl" id="strength-label"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Confirmar contraseña</label>
+            <div class="field-wrap">
+              <input class="field-input" id="r-pwd2" type="password"
+                placeholder="Repite tu contraseña"
+                oninput="checkMatch()">
+              <button class="eye-btn" onclick="toggleVis('r-pwd2')" type="button">
+                <svg width="15" height="15" fill="none" viewBox="0 0 16 16">
+                  <ellipse cx="8" cy="8" rx="6" ry="3.5" stroke="currentColor" stroke-width="1.2"/>
+                  <circle cx="8" cy="8" r="1.5" fill="currentColor"/>
+                </svg>
+              </button>
+            </div>
+            <div class="match-hint" id="match-hint"></div>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="reg-btn" onclick="handleRegister()" style="margin-top:4px">
+          <span class="btn-text">Crear cuenta</span>
+          <div class="btn-loader"></div>
+        </button>
+
+        <p style="font-size:11px;color:#a0b4c8;text-align:center;margin-top:10px;line-height:1.5;">
+          Al registrarte aceptas nuestros
+          <a href="#" style="color:var(--cyan);text-decoration:none;">Términos y condiciones</a>
+          y la
+          <a href="#" style="color:var(--cyan);text-decoration:none;">Política de privacidad</a>.
+        </p>
+
+      </div><!-- /register-form -->
+
+    </div><!-- /form-area -->
+
+    <!-- SUCCESS OVERLAY -->
+    <div class="success-overlay" id="success-overlay">
+      <div class="check-circle">
+        <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
+          <path d="M5 12.5l5 5L19 7" stroke="white" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="success-title" id="success-title">¡Bienvenido!</div>
+      <div class="success-sub"   id="success-msg">Accediendo a tu cuenta…</div>
+    </div>
+
+  </div><!-- /panel-right -->
+
+</div><!-- /card -->
+
+<script>
+  /* ── STATE ──────────────────────────────────────── */
+  let remembered = false;
+
+  /* ── TAB SWITCH ─────────────────────────────────── */
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => {
+      b.classList.toggle('active',
+        (i === 0 && tab === 'login') || (i === 1 && tab === 'register'));
+    });
+    document.getElementById('login-form').style.display    = tab === 'login'    ? '' : 'none';
+    document.getElementById('register-form').style.display = tab === 'register' ? '' : 'none';
+
+    const title = document.getElementById('form-title');
+    const sub   = document.getElementById('form-sub');
+    if (tab === 'login') {
+      title.textContent = 'Accede a tu cuenta';
+      sub.textContent   = 'Ingresa tus datos para continuar';
+    } else {
+      title.textContent = 'Abre tu cuenta gratis';
+      sub.textContent   = 'Sin costo de apertura · 100% digital';
+    }
+  }
+
+  /* ── REMEMBER TOGGLE ────────────────────────────── */
+  function toggleCheck() {
+    remembered = !remembered;
+    document.getElementById('check-box').classList.toggle('checked', remembered);
+    document.getElementById('check-mark').style.display = remembered ? '' : 'none';
+  }
+
+  /* ── PASSWORD VISIBILITY ────────────────────────── */
+  function toggleVis(id) {
+    const f = document.getElementById(id);
+    f.type = f.type === 'password' ? 'text' : 'password';
+  }
+
+  /* ── CLEAR ERROR ────────────────────────────────── */
+  function clearErr(errId, inputId) {
+    const e = document.getElementById(errId);
+    const i = document.getElementById(inputId);
+    if (e) e.style.display = 'none';
+    if (i) i.classList.remove('err');
+  }
+
+  /* ── USERNAME VALIDATION ────────────────────────── */
+  function checkUsername() {
+    const val  = document.getElementById('r-username').value.trim();
+    const err  = document.getElementById('r-username-err');
+    const ok   = document.getElementById('user-ok');
+    const valid = /^[a-zA-Z0-9_.]{4,20}$/.test(val);
+    err.style.display = (!valid && val.length > 0) ? 'block' : 'none';
+    ok.style.display  = (valid && val.length > 0)  ? 'block' : 'none';
+    document.getElementById('r-username').classList.toggle('err', !valid && val.length > 0);
+  }
+
+  /* ── PASSWORD STRENGTH ──────────────────────────── */
+  function updateStrength() {
+    const v = document.getElementById('r-pwd').value;
+    let score = 0;
+    if (v.length >= 8)            score++;
+    if (/[A-Z]/.test(v))          score++;
+    if (/[0-9]/.test(v))          score++;
+    if (/[^A-Za-z0-9]/.test(v))   score++;
+
+    const colors = ['', '#e53935', '#f59e0b', '#10b981', '#00bcd4'];
+    const labels = ['', 'Débil', 'Regular', 'Buena', 'Excelente'];
+
+    for (let i = 1; i <= 4; i++) {
+      document.getElementById('s' + i).style.background =
+        i <= score ? colors[score] : 'var(--border)';
+    }
+    const lbl = document.getElementById('strength-label');
+    lbl.textContent = v.length > 0 ? (labels[score] || '') : '';
+    lbl.style.color = colors[score] || 'var(--text-hint)';
+  }
+
+  /* ── PASSWORD MATCH ─────────────────────────────── */
+  function checkMatch() {
+    const p1  = document.getElementById('r-pwd').value;
+    const p2  = document.getElementById('r-pwd2').value;
+    const hint = document.getElementById('match-hint');
+    if (p2.length === 0) { hint.style.display = 'none'; return; }
+    hint.style.display = 'block';
+    if (p1 === p2) {
+      hint.textContent = '✓ Las contraseñas coinciden';
+      hint.style.color = '#10b981';
+      document.getElementById('r-pwd2').classList.remove('err');
+    } else {
+      hint.textContent = '✗ Las contraseñas no coinciden';
+      hint.style.color = 'var(--error)';
+      document.getElementById('r-pwd2').classList.add('err');
+    }
+  }
+
+  /* ── SHOW SUCCESS ───────────────────────────────── */
+  function showSuccess(title, msg) {
+    document.getElementById('form-area').style.display = 'none';
+    document.getElementById('success-title').textContent = title;
+    document.getElementById('success-msg').textContent   = msg;
+    document.getElementById('success-overlay').style.display = 'flex';
+  }
+
+  /* ── LOGIN SUBMIT ───────────────────────────────── */
+  function handleLogin() {
+    const user = document.getElementById('l-user').value.trim();
+    const pwd  = document.getElementById('l-pwd').value;
+    let ok = true;
+
+    if (!user) {
+      document.getElementById('l-user-err').style.display = 'block';
+      document.getElementById('l-user').classList.add('err');
+      ok = false;
+    }
+    if (!pwd) {
+      document.getElementById('l-pwd-err').style.display = 'block';
+      document.getElementById('l-pwd').classList.add('err');
+      ok = false;
+    }
+    if (!ok) return;
+
+    const btn = document.getElementById('login-btn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+    setTimeout(() => showSuccess('¡Bienvenido!', 'Verificando tus credenciales de seguridad…'), 1600);
+  }
+
+  /* ── REGISTER SUBMIT ────────────────────────────── */
+  function handleRegister() {
+    const fields = [
+      { id: 'r-doctype',  errId: 'r-doctype-err',  check: v => v !== '' },
+      { id: 'r-docnum',   errId: 'r-docnum-err',   check: v => v.length >= 5 },
+      { id: 'r-name',     errId: 'r-name-err',      check: v => v.length >= 3 },
+      { id: 'r-phone',    errId: 'r-phone-err',     check: v => /^[+\d\s]{7,15}$/.test(v) },
+      { id: 'r-username', errId: 'r-username-err',  check: v => /^[a-zA-Z0-9_.]{4,20}$/.test(v) },
+    ];
+
+    let ok = true;
+    fields.forEach(({ id, errId, check }) => {
+      const el  = document.getElementById(id);
+      const err = document.getElementById(errId);
+      if (!check(el.value.trim())) {
+        err.style.display = 'block';
+        el.classList.add('err');
+        ok = false;
+      }
+    });
+
+    const p1 = document.getElementById('r-pwd').value;
+    const p2 = document.getElementById('r-pwd2').value;
+    if (p1.length < 8) {
+      /* show strength hint — no dedicated error div, strength bar suffices */
+      document.getElementById('r-pwd').classList.add('err');
+      ok = false;
+    }
+    if (p1 !== p2 || p2.length === 0) {
+      document.getElementById('r-pwd2').classList.add('err');
+      ok = false;
+    }
+
+    if (!ok) return;
+
+    const btn = document.getElementById('reg-btn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+    setTimeout(() => showSuccess('¡Cuenta creada!', 'Tu cuenta BankCentral está activa. Revisa tu correo.'), 1600);
+  }
+</script>
+
+</body>
+</html>

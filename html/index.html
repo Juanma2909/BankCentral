@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BankCentral</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+  
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0a1628;
+      --navy-2:     #0f2040;
+      --navy-3:     #162d52;
+      --cyan:       #00d4f5;
+      --cyan-dark:  #00afc8;
+      --cyan-glow:  rgba(0, 212, 245, 0.18);
+      --silver:     #c8d8e8;
+      --white:      #ffffff;
+      --text-dim:   #7a9bbf;
+      --text-mute:  #4a6a8a;
+      --gold:       #e8c87a;
+      --radius:     12px;
+      --radius-lg:  20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ──────────────────────────────────────────
+       NAVBAR
+    ────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(10, 22, 40, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 0.5px solid rgba(0, 212, 245, 0.12);
+      transition: padding 0.3s;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--cyan), #0066aa);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .nav-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      color: var(--white);
+      letter-spacing: 0.01em;
+      line-height: 1;
+    }
+
+    .nav-name span { color: var(--cyan); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--silver);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-outline {
+      padding: 9px 22px;
+      border: 1px solid rgba(0, 212, 245, 0.4);
+      border-radius: 8px;
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cyan);
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-outline:hover {
+      background: rgba(0, 212, 245, 0.1);
+      border-color: var(--cyan);
+    }
+
+    .btn-solid {
+      padding: 9px 22px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--cyan);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-solid:hover {
+      background: #33ddf8;
+      box-shadow: 0 4px 20px rgba(0, 212, 245, 0.35);
+    }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--silver);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ──────────────────────────────────────────
+       HERO
+    ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 60px 80px;
+    }
+
+    /* animated grid background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 212, 245, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 245, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridScroll 20s linear infinite;
+    }
+
+    @keyframes gridScroll {
+      0%   { transform: translateY(0); }
+      100% { transform: translateY(60px); }
+    }
+
+    /* glow blobs */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 10%; right: 5%;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,245,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-blob2 {
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,80,160,0.2) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      animation: heroIn 0.9s ease both;
+    }
+
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 212, 245, 0.1);
+      border: 0.5px solid rgba(0, 212, 245, 0.3);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .hero-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(38px, 5.5vw, 68px);
+      line-height: 1.08;
+      margin-bottom: 24px;
+      color: var(--white);
+    }
+
+    .hero-title .accent { color: var(--cyan); font-style: italic; }
+    .hero-title .gold   { color: var(--gold); }
+
+    .hero-desc {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: var(--cyan);
+      border: none;
+      border-radius: 10px;
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-hero-primary:hover {
+      background: #33ddf8;
+      box-shadow: 0 8px 30px rgba(0, 212, 245, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: transparent;
+      border: 1px solid rgba(200, 216, 232, 0.25);
+      border-radius: 10px;
+      font-family: 'Sora', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--silver);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+    }
+
+    .btn-hero-secondary:hover {
+      border-color: rgba(200,216,232,0.5);
+      color: var(--white);
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* hero stats */
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 0.5px solid rgba(200,216,232,0.12);
+      flex-wrap: wrap;
+    }
+
+    .stat-item {}
+
+    .stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-num span { color: var(--cyan); }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    /* hero visual — floating card */
+    .hero-visual {
+      position: absolute;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(-50%) translateY(0); }
+      50%       { transform: translateY(-50%) translateY(-18px); }
+    }
+
+    .bank-card {
+      width: 340px;
+      height: 200px;
+      background: linear-gradient(135deg, #0f2a4a 0%, #183860 50%, #0a2038 100%);
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid rgba(0,212,245,0.2);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 40px rgba(0,212,245,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bank-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,245,0.15) 0%, transparent 65%);
+    }
+
+    .card-chip {
+      width: 36px; height: 28px;
+      background: linear-gradient(135deg, var(--gold), #c9a84c);
+      border-radius: 6px;
+      margin-bottom: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-number {
+      font-size: 15px;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 20px;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-holder { font-size: 13px; font-weight: 500; color: var(--white); letter-spacing: 0.05em; }
+    .card-exp    { font-size: 11px; color: var(--text-dim); }
+    .card-brand  { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--cyan); }
+
+    /* secondary card behind */
+    .bank-card-2 {
+      width: 300px;
+      height: 175px;
+      background: linear-gradient(135deg, #071525 0%, #0d2040 100%);
+      border-radius: 18px;
+      border: 1px solid rgba(0,212,245,0.1);
+      position: absolute;
+      top: 50%;
+      right: 40px;
+      transform: translateY(-50%) rotate(8deg) translateY(30px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    /* ──────────────────────────────────────────
+       PRODUCTS SECTION
+    ────────────────────────────────────────── */
+    .section {
+      padding: 100px 60px;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 3.5vw, 44px);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-dim);
+      max-width: 520px;
+      line-height: 1.7;
+      margin-bottom: 60px;
+    }
+
+    /* products grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: rgba(15, 32, 64, 0.6);
+      border: 0.5px solid rgba(0, 212, 245, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 36px 30px;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 212, 245, 0.25);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 40px rgba(0,212,245,0.06);
+    }
+
+    .product-card:hover::before { opacity: 1; }
+
+    .product-card.featured {
+      border-color: rgba(0, 212, 245, 0.3);
+      background: rgba(0, 50, 90, 0.5);
+    }
+
+    .product-card.featured::before { opacity: 1; }
+
+    .featured-badge {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: var(--cyan);
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    .prod-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    .prod-icon.savings  { background: rgba(0, 212, 245, 0.12); border: 0.5px solid rgba(0,212,245,0.2); }
+    .prod-icon.current  { background: rgba(100, 180, 255, 0.1); border: 0.5px solid rgba(100,180,255,0.2); }
+    .prod-icon.credit   { background: rgba(232, 200, 122, 0.12); border: 0.5px solid rgba(232,200,122,0.2); }
+
+    .prod-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .prod-desc {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-dim);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .prod-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px; }
+
+    .prod-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--silver);
+      font-weight: 300;
+    }
+
+    .prod-features li::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .prod-rate {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      background: rgba(0, 212, 245, 0.08);
+      border: 0.5px solid rgba(0,212,245,0.15);
+      border-radius: 8px;
+      padding: 8px 14px;
+    }
+
+    .prod-rate .num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 22px;
+      color: var(--cyan);
+    }
+
+    .prod-rate .unit { font-size: 12px; color: var(--text-dim); }
+
+    .prod-rate.gold-rate { background: rgba(232,200,122,0.08); border-color: rgba(232,200,122,0.2); }
+    .prod-rate.gold-rate .num { color: var(--gold); }
+
+    /* ──────────────────────────────────────────
+       WHY US
+    ────────────────────────────────────────── */
+    .why-section {
+      background: rgba(15, 32, 64, 0.4);
+      border-top: 0.5px solid rgba(0,212,245,0.08);
+      border-bottom: 0.5px solid rgba(0,212,245,0.08);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-visual {
+      position: relative;
+      height: 420px;
+    }
+
+    .dashboard-mockup {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(10, 22, 40, 0.9);
+      border: 0.5px solid rgba(0,212,245,0.15);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .dash-title { font-size: 13px; font-weight: 600; color: var(--white); }
+    .dash-date  { font-size: 11px; color: var(--text-dim); }
+
+    .balance-card {
+      background: linear-gradient(135deg, rgba(0,100,180,0.4), rgba(0,212,245,0.15));
+      border: 0.5px solid rgba(0,212,245,0.2);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .bal-label { font-size: 11px; color: var(--text-dim); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .bal-amount {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .bal-change { font-size: 11px; color: #4ade80; }
+
+    .txn-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .txn-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      border: 0.5px solid rgba(255,255,255,0.05);
+    }
+
+    .txn-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .txn-info { flex: 1; }
+    .txn-name { font-size: 12px; color: var(--silver); font-weight: 500; }
+    .txn-time { font-size: 10px; color: var(--text-mute); }
+    .txn-val  { font-size: 13px; font-weight: 500; }
+
+    .why-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .why-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(0,212,245,0.1);
+      border: 0.5px solid rgba(0,212,245,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-text h3 { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 5px; }
+    .why-text p  { font-size: 13px; font-weight: 300; color: var(--text-dim); line-height: 1.6; }
+
+    /* ──────────────────────────────────────────
+       STEPS / HOW IT WORKS
+    ────────────────────────────────────────── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: calc(12.5% + 20px);
+      right: calc(12.5% + 20px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0,212,245,0.3), rgba(0,212,245,0.3), transparent);
+      z-index: 0;
+    }
+
+    .step-card {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: rgba(10,22,40,1);
+      border: 1.5px solid rgba(0,212,245,0.3);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 20px;
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      color: var(--cyan);
+      position: relative;
+    }
+
+    .step-num::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,245,0.1) 0%, transparent 70%);
+    }
+
+    .step-title { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .step-desc  { font-size: 12px; font-weight: 300; color: var(--text-dim); line-height: 1.6; }
+
+    /* ──────────────────────────────────────────
+       SECURITY STRIP
+    ────────────────────────────────────────── */
+    .security-strip {
+      background: linear-gradient(135deg, rgba(0,30,60,0.8), rgba(0,50,100,0.6));
+      border: 0.5px solid rgba(0,212,245,0.15);
+      border-radius: var(--radius-lg);
+      margin: 0 60px;
+      padding: 48px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .sec-left h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .sec-left p { font-size: 14px; color: var(--text-dim); font-weight: 300; }
+
+    .sec-badges {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sec-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.3);
+      border: 0.5px solid rgba(0,212,245,0.2);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: var(--silver);
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .sec-badge svg { flex-shrink: 0; }
+
+    /* ──────────────────────────────────────────
+       CTA
+    ────────────────────────────────────────── */
+    .cta-section {
+      text-align: center;
+      padding: 100px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(0,212,245,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(28px, 4vw, 52px);
+      color: var(--white);
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .cta-title .accent { color: var(--cyan); font-style: italic; }
+
+    .cta-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-dim);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    /* ──────────────────────────────────────────
+       FOOTER
+    ────────────────────────────────────────── */
+    footer {
+      background: rgba(5, 14, 26, 0.95);
+      border-top: 0.5px solid rgba(0,212,245,0.1);
+      padding: 60px 60px 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand {}
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+
+    .footer-logo-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--cyan), #0066aa);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .footer-logo-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: var(--white);
+    }
+
+    .footer-logo-name span { color: var(--cyan); }
+
+    .footer-tagline {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-dim);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      max-width: 280px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.05);
+      border: 0.5px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      color: var(--text-dim);
+      transition: all 0.2s;
+    }
+
+    .social-btn:hover {
+      background: rgba(0,212,245,0.1);
+      border-color: rgba(0,212,245,0.3);
+      color: var(--cyan);
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--cyan); }
+
+    .footer-bottom {
+      border-top: 0.5px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--text-mute);
+      font-weight: 300;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-legal a {
+      font-size: 12px;
+      color: var(--text-mute);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-legal a:hover { color: var(--silver); }
+
+    /* ──────────────────────────────────────────
+       SEPARATOR
+    ────────────────────────────────────────── */
+    .section-sep {
+      width: 100%;
+      height: 0.5px;
+      background: linear-gradient(90deg, transparent, rgba(0,212,245,0.15), transparent);
+      margin: 0 60px;
+      width: calc(100% - 120px);
+    }
+
+    /* ──────────────────────────────────────────
+       RESPONSIVE
+    ────────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .hero-visual { display: none; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .steps-grid::before { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-visual { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 100px 24px 60px; }
+      .section { padding: 70px 24px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .security-strip { margin: 0 24px; padding: 32px 24px; }
+      .cta-section { padding: 70px 24px; }
+      footer { padding: 48px 24px 24px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .section-sep { margin: 0; width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 2L17 6V14L10 18L3 14V6L10 2Z" fill="white" opacity="0.9"/>
+        <path d="M10 6L13 7.8V11.2L10 13L7 11.2V7.8L10 6Z" fill="#0a1628"/>
+      </svg>
+    </div>
+    <span class="nav-name">Bank <span>Central</span></span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#por-que">¿Por qué nosotros?</a></li>
+    <li><a href="#como-funciona">Cómo funciona</a></li>
+    <li><a href="#seguridad">Seguridad</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="bankcentral-login.html" class="btn-outline">Iniciar Sesión</a>
+    <a href="bankcentral-login.html" class="btn-solid">Registrarse</a>
+  </div>
+
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobile-menu" style="display:none; position:fixed; top:70px; left:0; right:0; background:rgba(10,22,40,0.97); border-bottom:0.5px solid rgba(0,212,245,0.15); padding:24px; z-index:99; backdrop-filter:blur(12px);">
+  <ul style="list-style:none; display:flex; flex-direction:column; gap:18px; margin-bottom:24px;">
+    <li><a href="#productos"    style="color:var(--silver);text-decoration:none;font-size:15px;" onclick="toggleMenu()">Productos</a></li>
+    <li><a href="#por-que"      style="color:var(--silver);text-decoration:none;font-size:15px;" onclick="toggleMenu()">¿Por qué nosotros?</a></li>
+    <li><a href="#como-funciona" style="color:var(--silver);text-decoration:none;font-size:15px;" onclick="toggleMenu()">Cómo funciona</a></li>
+    <li><a href="#seguridad"    style="color:var(--silver);text-decoration:none;font-size:15px;" onclick="toggleMenu()">Seguridad</a></li>
+  </ul>
+  <div style="display:flex; flex-direction:column; gap:10px;">
+    <a href="bankcentral-login.html" class="btn-outline" style="text-align:center;">Iniciar Sesión</a>
+    <a href="bankcentral-login.html" class="btn-solid"   style="text-align:center;">Registrarse</a>
+  </div>
+</div>
+
+<!-- ══ HERO ════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-blob2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Financial Bank · Colombia</div>
+
+    <h1 class="hero-title">
+      Tu dinero,<br>
+      <span class="accent">seguro</span> y siempre<br>
+      <span class="gold">disponible.</span>
+    </h1>
+
+    <p class="hero-desc">
+      Gestiona tus finanzas de forma rápida, segura y completamente digital.
+      Ahorros, cuenta corriente y crédito en un solo lugar.
+    </p>
+
+    <div class="hero-actions">
+      <a href="bankcentral-login.html" class="btn-hero-primary">
+        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+          <path d="M8 2v12M2 8l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Abrir mi cuenta gratis
+      </a>
+      <a href="bankcentral-login.html" class="btn-hero-secondary">
+        Iniciar Sesión
+        <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+          <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">50<span>K+</span></div>
+        <div class="stat-label">Clientes activos</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">99<span>.9%</span></div>
+        <div class="stat-label">Disponibilidad</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1<span>.5%</span></div>
+        <div class="stat-label">Tasa de ahorros</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- floating bank card -->
+  <div class="hero-visual">
+    <div class="bank-card-2"></div>
+    <div class="bank-card">
+      <div class="card-chip"></div>
+      <div class="card-number">•••• •••• •••• 4821</div>
+      <div class="card-footer">
+        <div>
+          <div class="card-holder">CLIENTE BankCentral</div>
+          <div class="card-exp">Vence 12/28</div>
+        </div>
+        <div class="card-brand">BankCentral</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ══ PRODUCTS ════════════════════════════════════════════ -->
+<section class="section" id="productos">
+  <div class="section-label">Nuestros productos</div>
+  <h2 class="section-title">Todo lo que necesitas<br>para manejar tu dinero</h2>
+  <p class="section-sub">
+    Tres productos diseñados para diferentes momentos financieros,
+    cada uno con reglas claras y beneficios reales.
+  </p>
+
+  <div class="products-grid">
+
+    <!-- Savings -->
+    <div class="product-card">
+      <div class="prod-icon savings">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
+          <path d="M12 2C8.5 2 5 4.5 5 8c0 3 2 5.5 5 6.5V18H8v2h8v-2h-2v-3.5c3-1 5-3.5 5-6.5 0-3.5-3.5-6-7-6z"
+            stroke="#00d4f5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M9 10h6" stroke="#00d4f5" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="prod-name">Cuenta de Ahorros</div>
+      <div class="prod-desc">Ahorra con seguridad y haz crecer tu dinero con intereses mensuales automáticos.</div>
+      <ul class="prod-features">
+        <li>Consignaciones y retiros ilimitados</li>
+        <li>Intereses aplicados en cada retiro</li>
+        <li>Saldo mínimo: $0</li>
+        <li>Sin cuota de manejo</li>
+      </ul>
+      <div class="prod-rate">
+        <span class="num">1.5%</span>
+        <span class="unit">mensual</span>
+      </div>
+    </div>
+
+    <!-- Current account -->
+    <div class="product-card featured">
+      <span class="featured-badge">Popular</span>
+      <div class="prod-icon current">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
+          <rect x="3" y="6" width="18" height="13" rx="2" stroke="#64b4ff" stroke-width="1.4"/>
+          <path d="M3 10h18" stroke="#64b4ff" stroke-width="1.4"/>
+          <circle cx="7" cy="15" r="1.5" fill="#64b4ff"/>
+        </svg>
+      </div>
+      <div class="prod-name">Cuenta Corriente</div>
+      <div class="prod-desc">Gestiona tus gastos diarios con mayor flexibilidad y acceso a sobregiro autorizado.</div>
+      <ul class="prod-features">
+        <li>Sobregiro del 20% sobre tu saldo</li>
+        <li>Ideal para nómina y pagos frecuentes</li>
+        <li>Transferencias ilimitadas</li>
+        <li>Extracto digital mensual</li>
+      </ul>
+      <div class="prod-rate">
+        <span class="num">+20%</span>
+        <span class="unit">sobregiro</span>
+      </div>
+    </div>
+
+    <!-- Credit card -->
+    <div class="product-card">
+      <div class="prod-icon credit">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="2.5" stroke="#e8c87a" stroke-width="1.4"/>
+          <path d="M2 10h20" stroke="#e8c87a" stroke-width="1.4"/>
+          <path d="M6 15h4" stroke="#e8c87a" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="prod-name">Tarjeta de Crédito</div>
+      <div class="prod-desc">Financia tus compras en cuotas con tasas transparentes según el plazo que elijas.</div>
+      <ul class="prod-features">
+        <li>Hasta 2 cuotas sin interés</li>
+        <li>Cupo de crédito personalizado</li>
+        <li>Pago mensual calculado al instante</li>
+        <li>Control total de tus deudas</li>
+      </ul>
+      <div class="prod-rate gold-rate">
+        <span class="num">0%</span>
+        <span class="unit">hasta 2 cuotas</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ══ WHY US ═══════════════════════════════════════════════ -->
+<section class="section why-section" id="por-que">
+  <div class="why-grid">
+
+    <!-- mockup visual -->
+    <div class="why-visual">
+      <div class="dashboard-mockup">
+        <div class="dash-header">
+          <span class="dash-title">Panel de transacciones</span>
+          <span class="dash-date">Hoy, 09:42 AM</span>
+        </div>
+        <div class="balance-card">
+          <div class="bal-label">SALDO DISPONIBLE</div>
+          <div class="bal-amount">$4.820.500</div>
+          <div class="bal-change">↑ +$320.000 este mes</div>
+        </div>
+        <div class="txn-list">
+          <div class="txn-item">
+            <div class="txn-dot" style="background:#4ade80"></div>
+            <div class="txn-info">
+              <div class="txn-name">Consignación recibida</div>
+              <div class="txn-time">Hoy 08:15 · Cuenta Ahorros</div>
+            </div>
+            <div class="txn-val" style="color:#4ade80">+$500.000</div>
+          </div>
+          <div class="txn-item">
+            <div class="txn-dot" style="background:#f87171"></div>
+            <div class="txn-info">
+              <div class="txn-name">Retiro cajero</div>
+              <div class="txn-time">Ayer 17:30 · Cuenta Corriente</div>
+            </div>
+            <div class="txn-val" style="color:#f87171">-$180.000</div>
+          </div>
+          <div class="txn-item">
+            <div class="txn-dot" style="background:#60a5fa"></div>
+            <div class="txn-info">
+              <div class="txn-name">Transferencia enviada</div>
+              <div class="txn-time">22 Mar · Entre cuentas</div>
+            </div>
+            <div class="txn-val" style="color:#60a5fa">-$250.000</div>
+          </div>
+          <div class="txn-item">
+            <div class="txn-dot" style="background:#e8c87a"></div>
+            <div class="txn-info">
+              <div class="txn-name">Pago tarjeta crédito</div>
+              <div class="txn-time">21 Mar · Cuota 2 de 6</div>
+            </div>
+            <div class="txn-val" style="color:#e8c87a">-$95.420</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- why list -->
+    <div>
+      <div class="section-label">¿Por qué Mi Plata?</div>
+      <h2 class="section-title" style="margin-bottom:40px;">Finanzas simples,<br>resultados reales</h2>
+
+      <ul class="why-list">
+        <li class="why-item">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 20 20">
+              <path d="M10 2l2.5 5 5.5.8-4 3.9.9 5.5L10 14.5l-4.9 2.7.9-5.5-4-3.9 5.5-.8L10 2z"
+                stroke="#00d4f5" stroke-width="1.3" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="why-text">
+            <h3>Historial de movimientos completo</h3>
+            <p>Cada transacción queda registrada con fecha, hora y tipo. Consulta tu historial ordenado en cualquier momento.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 20 20">
+              <path d="M10 2a8 8 0 100 16A8 8 0 0010 2z" stroke="#00d4f5" stroke-width="1.3"/>
+              <path d="M7 10l2 2 4-4" stroke="#00d4f5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="why-text">
+            <h3>Transferencias instantáneas</h3>
+            <p>Mueve dinero entre tus cuentas o a otros usuarios en segundos, sin comisiones ocultas ni límites absurdos.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 20 20">
+              <rect x="3" y="6" width="14" height="11" rx="2" stroke="#00d4f5" stroke-width="1.3"/>
+              <path d="M7 6V5a3 3 0 016 0v1" stroke="#00d4f5" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="10" cy="12" r="1.5" fill="#00d4f5"/>
+            </svg>
+          </div>
+          <div class="why-text">
+            <h3>Máxima seguridad</h3>
+            <p>Bloqueo automático tras 3 intentos fallidos, sesiones protegidas y cifrado en cada operación.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 20 20">
+              <path d="M4 10h12M10 4v12" stroke="#00d4f5" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="why-text">
+            <h3>Apertura 100% digital</h3>
+            <p>Regístrate en minutos, sin filas ni papeles. Accede desde cualquier dispositivo las 24 horas.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-sep"></div>
+
+<!-- ══ HOW IT WORKS ═════════════════════════════════════════ -->
+<section class="section" id="como-funciona">
+  <div style="text-align:center; margin-bottom:60px;">
+    <div class="section-label" style="text-align:center;">Proceso</div>
+    <h2 class="section-title" style="text-align:center;">¿Cómo empezar?</h2>
+    <p class="section-sub" style="text-align:center; margin:0 auto;">
+      En cuatro pasos simples tienes tu cuenta activa y lista para operar.
+    </p>
+  </div>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-title">Regístrate</div>
+      <div class="step-desc">Completa el formulario con tu cédula, nombre, celular y crea tu usuario y contraseña.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-title">Elige tu producto</div>
+      <div class="step-desc">Selecciona si quieres Cuenta de Ahorros, Corriente o Tarjeta de Crédito — o los tres.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-title">Ingresa al panel</div>
+      <div class="step-desc">Accede con tu usuario y contraseña a tu panel de transacciones personalizado.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-title">Opera libremente</div>
+      <div class="step-desc">Consigna, retira, transfiere y consulta tu historial en tiempo real desde cualquier lugar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECURITY STRIP ═══════════════════════════════════════ -->
+<div class="security-strip" id="seguridad">
+  <div class="sec-left">
+    <h2>Regulado y seguro</h2>
+    <p>Tu dinero está protegido bajo los más altos estándares de la industria bancaria Colombiana.</p>
+  </div>
+  <div class="sec-badges">
+    <div class="sec-badge">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+        <path d="M7 1.5L2 3.5V7c0 2.761 2 5 5 5.5C10 12 12 9.761 12 7V3.5L7 1.5Z"
+          stroke="#00d4f5" stroke-width="1.1"/>
+        <path d="M4.5 7l2 2 3-3" stroke="#00d4f5" stroke-width="1.1"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      SSL 256-bit
+    </div>
+    <div class="sec-badge">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+        <rect x="2" y="5" width="10" height="7" rx="1.5" stroke="#00d4f5" stroke-width="1.1"/>
+        <path d="M4.5 5V4a2.5 2.5 0 015 0v1" stroke="#00d4f5" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+      Cifrado extremo a extremo
+    </div>
+    <div class="sec-badge">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+        <circle cx="7" cy="7" r="5.5" stroke="#00d4f5" stroke-width="1.1"/>
+        <path d="M7 4.5V7l2 1.5" stroke="#00d4f5" stroke-width="1.1" stroke-linecap="round"/>
+      </svg>
+      Disponible 24/7
+    </div>
+    <div class="sec-badge">
+      <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
+        <path d="M2 7h10M7 2v10" stroke="#00d4f5" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      Superfinanciera
+    </div>
+  </div>
+</div>
+
+<!-- ══ CTA ═══════════════════════════════════════════════════ -->
+<section class="cta-section">
+  <h2 class="cta-title">¿Listo para gestionar<br>tu dinero con <span class="accent">BankCentral</span>?</h2>
+  <p class="cta-sub">Únete a miles de colombianos que ya confían en nosotros. Sin costo de apertura.</p>
+  <div class="cta-actions">
+    <a href="bankcentral-login.html" class="btn-hero-primary">
+      Crear mi cuenta gratis
+    </a>
+    <a href="bankcentral-login.html" class="btn-hero-secondary">
+      Ya tengo cuenta · Ingresar
+    </a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">
+        <div class="footer-logo-icon">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M10 2L17 6V14L10 18L3 14V6L10 2Z" fill="white" opacity="0.9"/>
+            <path d="M10 6L13 7.8V11.2L10 13L7 11.2V7.8L10 6Z" fill="#0a1628"/>
+          </svg>
+        </div>
+        <span class="footer-logo-name">Mi <span>Plata</span></span>
+      </a>
+      <p class="footer-tagline">
+        Tu banco digital de confianza. Seguro, rápido y siempre disponible para gestionar tus finanzas.
+      </p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="Facebook">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+          </svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="Instagram">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+          </svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="Twitter/X">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4 4l16 16M4 20L20 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="LinkedIn">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Productos</h4>
+      <ul class="footer-links">
+        <li><a href="#">Cuenta de Ahorros</a></li>
+        <li><a href="#">Cuenta Corriente</a></li>
+        <li><a href="#">Tarjeta de Crédito</a></li>
+        <li><a href="#">Simulador de cuotas</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Mi cuenta</h4>
+      <ul class="footer-links">
+        <li><a href="bankcentral-login.html">Iniciar Sesión</a></li>
+        <li><a href="bankcentral-login.html">Registrarse</a></li>
+        <li><a href="#">Panel de transacciones</a></li>
+        <li><a href="#">Cambiar contraseña</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Soporte</h4>
+      <ul class="footer-links">
+        <li><a href="#">Centro de ayuda</a></li>
+        <li><a href="#">Preguntas frecuentes</a></li>
+        <li><a href="#">Términos y condiciones</a></li>
+        <li><a href="#">Política de privacidad</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Mi Plata Financial Bank · CESDE — Desarrollo de Software · Todos los derechos reservados</span>
+    <div class="footer-legal">
+      <a href="#">Privacidad</a>
+      <a href="#">Términos</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    const m = document.getElementById('mobile-menu');
+    m.style.display = m.style.display === 'none' ? 'block' : 'none';
+  }
+
+  /* Smooth scroll offset for fixed nav */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  /* Nav shrink on scroll */
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.padding = window.scrollY > 40 ? '12px 60px' : '18px 60px';
+  });
+</script>
+
+</body>
+</html>
